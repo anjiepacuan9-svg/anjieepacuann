@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+
+body{
+  font-family: Arial;
+  background:#0f172a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  margin:0;
+  color:white;
+}
+
+.container{
+  background:#1e293b;
+  padding:30px;
+  border-radius:15px;
+  width:500px;
+  max-width:95%;
+  text-align:center;
+}
+
+.controls button, .reset{
+  margin:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:darkblue;
+  color:white;
+  cursor:pointer;
+}
+
+.controls button:hover,.reset:hover{
+  background:#3b82f6;
+}
+
+.battle{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:40px;
+  margin-top:30px;
+}
+
+.player,.computer{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.player img,.computer img{
+  width:80px;
+  border-radius:20px;
+  border:4px solid darkblue;
+}
+
+.vs{
+  font-size:25px;
+  font-weight:bold;
+}
+
+.result{
+  margin-top:20px;
+  padding:15px;
+  border-radius:10px;
+  background:#111827;
+}
+
+.score{
+  margin-top:15px;
+  font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Rock Paper Scissors</h1>
+<h2>Choose your move below:</h2>
+
+<div class="controls">
+<button onclick="play('rock')">ROCK</button>
+<button onclick="play('paper')">PAPER</button>
+<button onclick="play('scissors')">SCISSORS</button>
+</div>
+
+<div class="battle">
+
+<div class="player">
+<h3>Player</h3>
+<img id="playerImg" src="images/rock.png">
+</div>
+
+<h2 class="vs">VS</h2>
+
+<div class="computer">
+<h3>Computer</h3>
+<img id="computerImg" src="images/rock.png">
+</div>
+
+</div>
+
+<div class="result" id="result">
+Make your move!<br>🪨 📜 ✂️
+</div>
+
+<div class="score">
+Win: <span id="win">0</span> |
+Loss: <span id="loss">0</span> |
+Draw: <span id="draw">0</span>
+</div>
+
+<button class="reset" onclick="resetGame()">Reset Game</button>
+
+</div>
+
+<script>
+
+let win=0;
+let loss=0;
+let draw=0;
+
+function computerChoice(){
+const choices=["rock","paper","scissors"];
+return choices[Math.floor(Math.random()*3)];
+}
+
+function play(player){
+
+const computer=computerChoice();
+
+document.getElementById("playerImg").src="images/"+player+".png";
+document.getElementById("computerImg").src="images/"+computer+".png";
+
+let result="";
+
+if(player===computer){
+result="It's a Draw!";
+draw++;
+}
+else if(
+(player==="rock" && computer==="scissors") ||
+(player==="paper" && computer==="rock") ||
+(player==="scissors" && computer==="paper")
+){
+result="You Win!";
+win++;
+}
+else{
+result="You Lose!";
+loss++;
+}
+
+document.getElementById("result").innerHTML=
+"Computer chose <b>"+computer+"</b><br><br>"+result;
+
+document.getElementById("win").innerText=win;
+document.getElementById("loss").innerText=loss;
+document.getElementById("draw").innerText=draw;
+
+}
+
+function resetGame(){
+
+win=0;
+loss=0;
+draw=0;
+
+document.getElementById("win").innerText=0;
+document.getElementById("loss").innerText=0;
+document.getElementById("draw").innerText=0;
+
+document.getElementById("playerImg").src="images/rock.jpg";
+document.getElementById("computerImg").src="images/rock.jpg";
+
+document.getElementById("result").innerHTML=
+"Make your move!<br>🪨 📜 ✂️";
+
+}
+
+</script>
+
+</body>
+</html>
